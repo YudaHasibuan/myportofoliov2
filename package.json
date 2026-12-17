@@ -21,6 +21,7 @@
     "@react-email/render": "^0.0.9",
     "@react-three/drei": "^9.88.11",
     "@react-three/fiber": "^8.15.10",
+    "@supabase/supabase-js": "^2.120.1",
     "@types/three": "^0.158.2",
     "blobity": "^0.2.3",
     "class-variance-authority": "^0.7.0",

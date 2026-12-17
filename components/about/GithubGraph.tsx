@@ -3,7 +3,13 @@ import { useTheme } from "next-themes"
 import { useEffect, useRef } from "react"
 import GitHubCalendar from "react-github-calendar"
 
-export default function GithubGraph() {
+interface GithubGraphProps {
+  username?: string
+}
+
+export default function GithubGraph({
+  username = "YudaHasibuan23",
+}: GithubGraphProps) {
   const { resolvedTheme } = useTheme()
 
   const ref = useRef<HTMLDivElement | null>(null)
@@ -42,7 +48,7 @@ export default function GithubGraph() {
       className="flex items-center justify-center rounded-xl bg-zinc-200 p-4 dark:bg-zinc-800"
     >
       <GitHubCalendar
-        username="YudaHasibuan23"
+        username={username || "YudaHasibuan23"}
         labels={{
           totalCount: "{{count}} contributions in the last half year",
         }}

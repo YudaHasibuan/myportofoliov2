@@ -1,5 +1,6 @@
 "use client"
 
+import { usePathname } from "next/navigation"
 import { createContext, useEffect, useState } from "react"
 
 export const SmoothScrollContext = createContext({
@@ -16,8 +17,18 @@ export const SmoothScrollProvider = ({
   options,
 }: SmoothScrollProviderProps) => {
   const [scroll, setScroll] = useState<LocomotiveScroll | null>(null)
+  const pathname = usePathname()
+  const isAdmin = pathname?.startsWith("/admin")
 
   useEffect(() => {
+    if (isAdmin) {
+      if (scroll) {
+        scroll.destroy()
+        setScroll(null)
+      }
+      return
+    }
+
     if (!scroll) {
       ;(async () => {
         try {
@@ -38,7 +49,7 @@ export const SmoothScrollProvider = ({
     return () => {
       scroll?.destroy()
     }
-  }, [options, scroll])
+  }, [isAdmin, options, scroll])
 
   return (
     <SmoothScrollContext.Provider

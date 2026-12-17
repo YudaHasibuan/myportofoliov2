@@ -6,7 +6,11 @@ import { Code2 } from "lucide-react"
 import Link from "next/link"
 import { useRef } from "react"
 
-export default function NavHome() {
+interface NavHomeProps {
+  brandName?: string
+}
+
+export default function NavHome({ brandName = "coding with me" }: NavHomeProps) {
   const el = useRef<HTMLDivElement | null>(null)
 
   useIsomorphicLayoutEffect(() => {
@@ -24,7 +28,7 @@ export default function NavHome() {
       <div className="overflow-hidden pb-1">
         <Link href="/" className="group inline-flex items-center gap-x-2">
           <Code2 className="h-6 w-6 transition-transform duration-300 ease-in-out group-hover:rotate-[20deg]" />
-          <p className="text-md font-semibold uppercase">coding with me</p>
+          <p className="text-md font-semibold uppercase">{brandName}</p>
         </Link>
       </div>
     </div>

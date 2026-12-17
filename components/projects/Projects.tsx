@@ -1,9 +1,13 @@
-import { projects } from "@/lib/projectData"
+import { ProjectItem } from "@/types/portfolio"
 import ProjectCard from "./ProjectCard"
 import ProjectTitleAnimate from "./ProjectTitleAnimate"
 import ProjectButton from "./ProjectButton"
 
-export default function Projects() {
+interface ProjectsProps {
+  projects: ProjectItem[]
+}
+
+export default function Projects({ projects }: ProjectsProps) {
   return (
     <section
       id="projects"
@@ -13,7 +17,7 @@ export default function Projects() {
       <div className="mb-24 grid w-[90%] grid-cols-1 grid-rows-2 gap-x-6 gap-y-6 lg:max-w-[1200px] lg:grid-cols-1">
         {projects.map((project, index) => (
           <ProjectCard
-            key={index}
+            key={project.id || index}
             title={project.title}
             description={project.description}
             image={project.image}

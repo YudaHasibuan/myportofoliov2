@@ -1,12 +1,17 @@
 "use client"
 
 import { motion } from "framer-motion"
+import { ProfileConfig } from "@/types/portfolio"
 import HeroText from "./HeroText"
 import ParallaxText from "./ParallaxText"
 import HeroGraphic from "./HeroGraphic"
 import DigitalGlobe from "../DigitalGlobe"
 
-export default function Hero() {
+interface HeroProps {
+  profile: ProfileConfig
+}
+
+export default function Hero({ profile }: HeroProps) {
   return (
     <motion.section
       id="hero"
@@ -15,13 +20,17 @@ export default function Hero() {
       animate="animate"
     >
       <HeroGraphic />
-      <HeroText />
+      <HeroText
+        heroName={profile.heroName}
+        heroImage={profile.heroImage}
+        heroImageAlt={profile.heroImageAlt}
+      />
       <div className="mt-10 w-full overflow-hidden">
         <ParallaxText direction={500} baseVelocity={-1}>
-          Frontend Web Developer
+          {profile.parallaxLine1}
         </ParallaxText>
         <ParallaxText direction={-500} baseVelocity={1}>
-          Freelance Web Developer
+          {profile.parallaxLine2}
         </ParallaxText>
       </div>
       <motion.div
@@ -31,13 +40,13 @@ export default function Hero() {
         className="absolute left-0 top-[50%] hidden h-[121px] w-[350px] flex-col items-start justify-center rounded-br-full rounded-tr-full bg-zinc-800 px-5 dark:bg-zinc-100 lg:flex"
       >
         <p className="text-md font-medium text-zinc-200 dark:text-zinc-600">
-          Locate
+          {profile.locationLine1}
         </p>
         <p className="text-md font-medium text-zinc-200 dark:text-zinc-600">
-          in Lhoksumawe
+          {profile.locationLine2}
         </p>
         <p className="text-md font-medium text-zinc-200 dark:text-zinc-600">
-          Aceh, Indonesia
+          {profile.locationLine3}
         </p>
         <DigitalGlobe className="absolute right-3 top-[10%]" />
       </motion.div>

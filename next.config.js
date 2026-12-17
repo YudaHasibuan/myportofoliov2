@@ -11,6 +11,16 @@ const nextConfig = {
         protocol: "https",
         hostname: "cdn.discordapp.com",
         pathname: "**",
+      },
+      {
+        protocol: "https",
+        hostname: "**.supabase.co",
+        pathname: "**",
+      },
+      {
+        protocol: "https",
+        hostname: "**",
+        pathname: "**",
       }
     ],
   },
