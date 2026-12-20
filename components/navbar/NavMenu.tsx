@@ -2,6 +2,7 @@
 
 import useIsomorphicLayoutEffect from "@/hooks/UseIsomorphicLayoutEffect"
 import { cn } from "@/lib/utils"
+import { SocialsConfig } from "@/types/portfolio"
 import gsap from "gsap"
 import { useEffect, useRef, useState } from "react"
 import ThemeSwitcher from "../ThemeSwitcher"
@@ -11,7 +12,13 @@ import NavMenuLine from "./NavMenuLine"
 import NavMenuLink from "./NavMenuLink"
 import NavMenuSocial from "./NavMenuSocial"
 
-export default function NavMenu() {
+interface NavMenuProps {
+  socials: SocialsConfig
+  cvUrl?: string
+  cvLabel?: string
+}
+
+export default function NavMenu({ socials, cvUrl, cvLabel }: NavMenuProps) {
   const [active, setActive] = useState<boolean>(false)
   const [scroll, setScroll] = useState<LocomotiveScroll | null>(null)
   const menuRef = useRef<HTMLDivElement | null>(null)
@@ -113,6 +120,14 @@ export default function NavMenu() {
           </MagneticEffect>
           <MagneticEffect>
             <NavMenuLink
+              title={"Experience"}
+              active={active}
+              duration={1.1}
+              handleScroll={() => handleScroll("#experience")}
+            />
+          </MagneticEffect>
+          <MagneticEffect>
+            <NavMenuLink
               title={"Projects"}
               active={active}
               duration={1.2}
@@ -130,55 +145,44 @@ export default function NavMenu() {
         </div>
         <div>
           <NavMenuLine title={"Links"} />
-          <div className="flex gap-x-2 px-[clamp(1.25rem,3vw,2.5rem)] text-base">
-            <MagneticEffect>
-              <NavMenuSocial
-                title="Github"
-                active={active}
-                classes="pr-6"
-                duration={1}
-                link="https://github.com/YudaHasibuan23"
-              />
-            </MagneticEffect>
-            <MagneticEffect>
-              <NavMenuSocial
-                title="Linkedin"
-                active={active}
-                classes="pr-6"
-                duration={1.2}
-                link="https://www.linkedin.com/in/yuda-hasibuan23/"
-              />
-            </MagneticEffect>
-            <MagneticEffect>
-              <NavMenuSocial
-                title="Instagram"
-                active={active}
-                classes="pr-6"
-                duration={1.4}
-                link="https://instagram.com/yudahasibuan.23"
-              />
-            </MagneticEffect>
-            <MagneticEffect>
-              <NavMenuSocial
-                title="Tiktok"
-                active={active}
-                classes="pr-6"
-                duration={1.6}
-                link="https://tiktok.com/@aafrzl.code"
-              />
-            </MagneticEffect>
-            <MagneticEffect>
-              <NavMenuSocial
-                title="Email"
-                active={active}
-                classes="pr-6"
-                duration={1.8}
-                link="mailto:afrizal.mufriz25@gmail.com"
-              />
-            </MagneticEffect>
+          <div className="flex flex-wrap gap-x-2 px-[clamp(1.25rem,3vw,2.5rem)] text-base">
+            {[
+              { title: "Github", link: socials.githubUrl, duration: 1 },
+              { title: "Linkedin", link: socials.linkedinUrl, duration: 1.2 },
+              { title: "Instagram", link: socials.instagramUrl, duration: 1.4 },
+              { title: "Tiktok", link: socials.tiktokUrl, duration: 1.6 },
+              {
+                title: "Email",
+                link: socials.email ? `mailto:${socials.email}` : "",
+                duration: 1.8,
+              },
+            ]
+              .filter((item) => Boolean(item.link))
+              .map((item) => (
+                <MagneticEffect key={item.title}>
+                  <NavMenuSocial
+                    title={item.title}
+                    active={active}
+                    classes="pr-6"
+                    duration={item.duration}
+                    link={item.link}
+                  />
+                </MagneticEffect>
+              ))}
           </div>
-          <div className="flex px-[clamp(1.25rem,3vw,2.5rem)]">
+          <div className="flex items-center justify-between gap-4 px-[clamp(1.25rem,3vw,2.5rem)]">
             <ThemeSwitcher />
+            {cvUrl && (
+              <a
+                href={cvUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                download
+                className="rounded-full border border-zinc-500/40 px-4 py-1.5 text-xs font-semibold text-zinc-200 transition hover:bg-zinc-700 dark:text-zinc-800 dark:hover:bg-zinc-300"
+              >
+                {cvLabel || "Download CV"}
+              </a>
+            )}
           </div>
         </div>
       </div>

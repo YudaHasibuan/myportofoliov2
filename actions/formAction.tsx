@@ -1,53 +1,62 @@
 "use server"
 
-import { headers } from "next/headers"
+import { processContactSubmission } from "@/lib/contactService"
 
-export const formSubmission = async (prevState: any, formData: FormData) => {
-  const email = formData.get("email")
-  const name = formData.get("name")
-  const message = formData.get("message")
-  const subject = formData.get("subject")
+export interface ContactFormState {
+  status: "idle" | "success" | "error"
+  feedback?: string
+  errors: {
+    email: boolean
+    name: boolean
+    message: boolean
+    subject: boolean
+  }
+}
 
-  const errors: any = {
-    email: false,
-    name: false,
-    message: false,
-    subject: false,
+export const formSubmission = async (
+  _prevState: ContactFormState,
+  formData: FormData
+): Promise<ContactFormState> => {
+  const email = String(formData.get("email") || "").trim()
+  const name = String(formData.get("name") || "").trim()
+  const message = String(formData.get("message") || "").trim()
+  const subject = String(formData.get("subject") || "").trim()
+
+  const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)
+
+  const errors = {
+    email: !emailValid,
+    name: name.length < 2,
+    message: message.length < 3,
+    subject: subject.length < 2,
   }
 
-  if (!email) errors.email = true
-  if (!name) errors.name = true
-  if (!message) errors.message = true
-  if (!subject) errors.subject = true
-
-  if (!errors.email && !errors.name && !errors.message) {
-    const host = headers().get("host")
-    const protocol = process?.env.NODE_ENV === "development" ? "http" : "https"
-    const url = `${protocol}://${host}/api/contact`
-
-    await fetch(url, {
-      method: "POST",
-      body: JSON.stringify({
-        email,
-        name,
-        message,
-        subject,
-      }),
-      headers: {
-        "Content-Type": "application/json",
-      },
-    }).catch((err) => {
-      console.log(err)
-    })
-
+  if (errors.email || errors.name || errors.message || errors.subject) {
     return {
-      ...prevState,
+      status: "error",
+      feedback: "Periksa kembali data yang Anda masukkan.",
+      errors,
+    }
+  }
+
+  const result = await processContactSubmission({
+    name,
+    email,
+    subject,
+    message,
+  })
+
+  if (!result.ok) {
+    return {
+      status: "error",
+      feedback: result.error || "Gagal mengirim pesan. Coba lagi nanti.",
       errors,
     }
   }
 
   return {
-    ...prevState,
+    status: "success",
+    feedback: "Pesan Anda berhasil terkirim. Terima kasih telah menghubungi!",
     errors,
   }
 }

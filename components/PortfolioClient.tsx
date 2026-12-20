@@ -2,6 +2,7 @@
 
 import About from "@/components/about/About"
 import Contact from "@/components/contact/Contact"
+import Experience from "@/components/experience/Experience"
 import Hero from "@/components/hero/Hero"
 import Nav from "@/components/navbar/Nav"
 import Preload from "@/components/preload/Preload"
@@ -15,20 +16,40 @@ interface PortfolioClientProps {
 }
 
 export default function PortfolioClient({ data }: PortfolioClientProps) {
-  const [loadingPreloader, setLoadingPreloader] = useState<boolean>(true)
+  const [loadingPreloader, setLoadingPreloader] = useState<boolean>(
+    data.widgets.showPreloader
+  )
   const [endedLoading, setEndedLoading] = useState<boolean>(false)
 
   useEffect(() => {
     const body = document.querySelector("body")
 
+    if (!data.widgets.showPreloader) {
+      setLoadingPreloader(false)
+      body?.classList.remove("overflow-hidden")
+      return
+    }
+
+    if (
+      typeof window !== "undefined" &&
+      sessionStorage.getItem("porto_preloaded") === "1"
+    ) {
+      setLoadingPreloader(false)
+      body?.classList.remove("overflow-hidden")
+      return
+    }
+
     if (loadingPreloader) {
       body?.classList.add("overflow-hidden")
       const endTimer = setTimeout(() => {
         setEndedLoading(true)
-      }, 3000)
+      }, 1700)
       const hideTimer = setTimeout(() => {
         setLoadingPreloader(false)
-      }, 4000)
+        if (typeof window !== "undefined") {
+          sessionStorage.setItem("porto_preloaded", "1")
+        }
+      }, 2200)
       return () => {
         clearTimeout(endTimer)
         clearTimeout(hideTimer)
@@ -36,26 +57,35 @@ export default function PortfolioClient({ data }: PortfolioClientProps) {
     } else {
       body?.classList.remove("overflow-hidden")
     }
-  }, [loadingPreloader])
-
-  if (loadingPreloader) {
-    return (
-      <AnimatePresence mode="wait" initial={true}>
-        {loadingPreloader && <Preload endedLoading={endedLoading} />}
-      </AnimatePresence>
-    )
-  }
+  }, [data.widgets.showPreloader, loadingPreloader])
 
   return (
     <>
-      <Nav brandName={data.profile.brandName} />
+      <AnimatePresence mode="wait" initial={true}>
+        {loadingPreloader && <Preload endedLoading={endedLoading} />}
+      </AnimatePresence>
+      <Nav
+        brandName={data.profile.brandName}
+        socials={data.socials}
+        cvUrl={data.profile.cvUrl}
+        cvLabel={data.profile.cvLabel}
+      />
       <main data-scroll-container className="flex flex-col items-center">
         <Hero profile={data.profile} />
-        <About about={data.about} />
-        <Projects projects={data.projects} />
-        <Contact />
+        <About
+          about={data.about}
+          socials={data.socials}
+          widgets={data.widgets}
+          cvUrl={data.profile.cvUrl}
+          cvLabel={data.profile.cvLabel}
+        />
+        <Experience experiences={data.experiences} />
+        <Projects
+          projects={data.projects}
+          githubUrl={data.socials.githubUrl}
+        />
+        <Contact socials={data.socials} />
       </main>
     </>
   )
 }
-

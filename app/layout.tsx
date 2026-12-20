@@ -1,5 +1,6 @@
 import { SmoothScrollProvider } from "@/components/providers/SmoothScrollProvider"
 import { ThemeProvider } from "@/components/providers/ThemeProvider"
+import { getPortfolioData } from "@/lib/portfolioRepository"
 import { cn } from "@/lib/utils"
 import type { Metadata } from "next"
 import { Work_Sans } from "next/font/google"
@@ -7,81 +8,63 @@ import "./globals.css"
 
 const font = Work_Sans({ subsets: ["latin"] })
 
-export const metadata: Metadata = {
-  title: {
-    template: "Coding With Me | %s",
-    default: "Coding With Me | Frontend Developer",
-  },
-  description:
-    "A seasoned frontend web developer with a passion for creating engaging and interactive websites.",
-  metadataBase: new URL("https://aafrzl.my.id"),
-  openGraph: {
+function safeUrl(value: string): URL {
+  try {
+    return new URL(value)
+  } catch {
+    return new URL("https://myportofoliov2.vercel.app")
+  }
+}
+
+export async function generateMetadata(): Promise<Metadata> {
+  const { seo, profile } = await getPortfolioData()
+  const metadataBase = safeUrl(seo.siteUrl)
+  const ogImage = seo.ogImage || "/images/og-images.jpg"
+
+  return {
     title: {
-      template: "Coding With Me | %s",
-      default: "Coding With Me | Frontend Developer",
+      template: seo.titleTemplate || `${profile.brandName} | %s`,
+      default: seo.siteTitle,
     },
-    description:
-      "A seasoned frontend web developer with a passion for creating engaging and interactive websites.",
-    url: "https://aafrzl.my.id",
-    siteName: "Coding With Me",
-    images: [
-      {
-        url: "/public/images/og-images.jpg",
-        width: 1000,
-        height: 1200,
+    description: seo.description,
+    metadataBase,
+    openGraph: {
+      title: {
+        template: seo.titleTemplate || `${profile.brandName} | %s`,
+        default: seo.siteTitle,
       },
-    ],
-    locale: "en_US",
-    type: "website",
-  },
-  keywords: [
-    "afrizal mufriz fouji",
-    "afrizal",
-    "Coding With Me",
-    "frontend web developer",
-    "frontend developer",
-    "frontend engineer",
-    "react",
-    "nextjs",
-    "creative",
-    "creative developer",
-    "creative frontend developer",
-    "web developer",
-    "web engineer",
-    "tech",
-    "indonesia",
-    "indonesian",
-    "indonesian developer",
-    "indonesian web developer",
-    "indonesian frontend developer",
-    "indonesian web engineer",
-    "indonesian frontend engineer",
-    "indonesian creative developer",
-    "portfolio",
-    "portfolio website",
-    "portfolio web",
-    "portfolio web developer",
-    "portfolio frontend developer",
-    "portfolio web engineer",
-  ],
-  twitter: {
-    card: "summary_large_image",
-    title: {
-      template: "Coding With Me | %s",
-      default: "Coding With Me | Frontend Developer",
+      description: seo.description,
+      url: metadataBase.toString(),
+      siteName: profile.brandName,
+      images: [
+        {
+          url: ogImage,
+          width: 1000,
+          height: 1200,
+        },
+      ],
+      locale: "id_ID",
+      type: "website",
     },
-    description:
-      "A seasoned frontend web developer with a passion for creating engaging and interactive websites.",
-    creator: "@aafrzl",
-    images: [
-      {
-        url: "/public/images/og-images.jpg",
-        width: 1000,
-        height: 1200,
+    keywords: seo.keywords,
+    twitter: {
+      card: "summary_large_image",
+      title: {
+        template: seo.titleTemplate || `${profile.brandName} | %s`,
+        default: seo.siteTitle,
       },
-    ],
-  },
-  category: "technology",
+      description: seo.description,
+      creator: seo.twitterHandle || undefined,
+      images: [
+        {
+          url: ogImage,
+          width: 1000,
+          height: 1200,
+        },
+      ],
+    },
+    category: "technology",
+  }
 }
 
 export default function RootLayout({
@@ -90,7 +73,7 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="id" suppressHydrationWarning>
       <body
         className={cn(
           "bg-zinc-50 text-zinc-800 antialiased dark:bg-neutral-900 dark:text-zinc-50",

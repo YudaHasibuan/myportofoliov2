@@ -1,6 +1,6 @@
 import crypto from "crypto"
 import { cookies } from "next/headers"
-import { NextResponse } from "next/server"
+import { NextRequest, NextResponse } from "next/server"
 
 const COOKIE_NAME = "porto_admin_session"
 const SESSION_TTL_MS = 1000 * 60 * 60 * 24 * 7 // 7 days
@@ -97,25 +97,40 @@ export function isAdminAuthenticated(): boolean {
   return verifySessionToken(token)
 }
 
-export function setAdminSessionCookie(response: NextResponse) {
+function shouldUseSecureCookie(req?: NextRequest): boolean {
+  if (!req) return process.env.NODE_ENV === "production"
+  const forwardedProto = req.headers.get("x-forwarded-proto")
+  if (forwardedProto) {
+    return forwardedProto.split(",")[0].trim() === "https"
+  }
+  return req.nextUrl.protocol === "https:"
+}
+
+export function setAdminSessionCookie(
+  response: NextResponse,
+  req?: NextRequest
+) {
   response.cookies.set({
     name: COOKIE_NAME,
     value: createSessionToken(),
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    secure: shouldUseSecureCookie(req),
     path: "/",
     maxAge: SESSION_TTL_MS / 1000,
   })
 }
 
-export function clearAdminSessionCookie(response: NextResponse) {
+export function clearAdminSessionCookie(
+  response: NextResponse,
+  req?: NextRequest
+) {
   response.cookies.set({
     name: COOKIE_NAME,
     value: "",
     httpOnly: true,
     sameSite: "lax",
-    secure: process.env.NODE_ENV === "production",
+    secure: shouldUseSecureCookie(req),
     path: "/",
     maxAge: 0,
   })

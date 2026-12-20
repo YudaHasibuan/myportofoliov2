@@ -47,7 +47,7 @@ export async function POST(req: NextRequest) {
     }
 
     const response = NextResponse.json({ ok: true })
-    setAdminSessionCookie(response)
+    setAdminSessionCookie(response, req)
     return response
   } catch {
     return NextResponse.json(
@@ -57,9 +57,9 @@ export async function POST(req: NextRequest) {
   }
 }
 
-export async function DELETE() {
+export async function DELETE(req: NextRequest) {
   const response = NextResponse.json({ ok: true })
-  clearAdminSessionCookie(response)
+  clearAdminSessionCookie(response, req)
   return response
 }
 

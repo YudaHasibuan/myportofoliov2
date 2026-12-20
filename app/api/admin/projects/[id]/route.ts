@@ -19,6 +19,7 @@ export async function PATCH(
     const body = (await req.json()) as Partial<ProjectInput>
     const project = await updateProject(params.id, body)
     revalidatePath("/")
+    revalidatePath(`/projects/${project.slug}`)
     return NextResponse.json({ project })
   } catch (err) {
     return NextResponse.json(
@@ -52,4 +53,3 @@ export async function DELETE(
     )
   }
 }
-

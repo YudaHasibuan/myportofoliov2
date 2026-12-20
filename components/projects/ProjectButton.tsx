@@ -1,15 +1,18 @@
 "use client"
 
 import { motion, useAnimation, useInView } from "framer-motion"
-import { useRouter } from "next/navigation"
 import { useEffect, useRef } from "react"
 import { Button } from "../ui/button"
 import { projectCardAnimation } from "./animationCard"
 import MagneticEffect from "../providers/MagneticEffect"
 
-export default function ProjectButton() {
-  const router = useRouter()
+interface ProjectButtonProps {
+  githubUrl?: string
+}
 
+export default function ProjectButton({
+  githubUrl = "https://github.com/YudaHasibuan23",
+}: ProjectButtonProps) {
   const ref = useRef(null)
   const isInView = useInView(ref)
 
@@ -21,6 +24,8 @@ export default function ProjectButton() {
     }
   }, [ctrls, isInView])
 
+  if (!githubUrl) return null
+
   return (
     <motion.div
       ref={ref}
@@ -30,13 +35,15 @@ export default function ProjectButton() {
       variants={projectCardAnimation}
       className="mb-10 flex flex-col items-center justify-center gap-4"
     >
-      <h2 className="text-2xl md:text-3xl lg:text-5xl font-bold text-center">See other projects</h2>
+      <h2 className="text-center text-2xl font-bold md:text-3xl lg:text-5xl">
+        See other projects
+      </h2>
       <MagneticEffect>
-      <a href="https://github.com/YudaHasibuan23" target="_blank" rel="noopener noreferrer">
-       <Button size="lg" variant="outline">
-        Load More
-      </Button>
-          </a>
+        <a href={githubUrl} target="_blank" rel="noopener noreferrer">
+          <Button size="lg" variant="outline">
+            Load More
+          </Button>
+        </a>
       </MagneticEffect>
     </motion.div>
   )

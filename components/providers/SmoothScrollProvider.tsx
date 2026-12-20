@@ -18,10 +18,11 @@ export const SmoothScrollProvider = ({
 }: SmoothScrollProviderProps) => {
   const [scroll, setScroll] = useState<LocomotiveScroll | null>(null)
   const pathname = usePathname()
-  const isAdmin = pathname?.startsWith("/admin")
+  const disableSmoothScroll =
+    pathname?.startsWith("/admin") || pathname?.startsWith("/projects")
 
   useEffect(() => {
-    if (isAdmin) {
+    if (disableSmoothScroll) {
       if (scroll) {
         scroll.destroy()
         setScroll(null)
@@ -30,7 +31,7 @@ export const SmoothScrollProvider = ({
     }
 
     if (!scroll) {
-      ;(async () => {
+      ; (async () => {
         try {
           const LocomotiveScroll = (await import("locomotive-scroll")).default
 
@@ -49,7 +50,7 @@ export const SmoothScrollProvider = ({
     return () => {
       scroll?.destroy()
     }
-  }, [isAdmin, options, scroll])
+  }, [disableSmoothScroll, options, scroll])
 
   return (
     <SmoothScrollContext.Provider

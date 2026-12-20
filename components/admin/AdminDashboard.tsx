@@ -12,17 +12,29 @@ import Link from "next/link"
 import { useCallback, useEffect, useState } from "react"
 import ThemeSwitcher from "@/components/ThemeSwitcher"
 import { Button } from "@/components/ui/button"
-import { AboutConfig, PortfolioData, ProfileConfig } from "@/types/portfolio"
+import {
+  AboutConfig,
+  PortfolioData,
+  ProfileConfig,
+  SeoConfig,
+  SocialsConfig,
+  WidgetsConfig,
+} from "@/types/portfolio"
 import AboutEditor from "./AboutEditor"
 import AdminLogin from "./AdminLogin"
+import ExperienceEditor from "./ExperienceEditor"
+import InboxViewer from "./InboxViewer"
 import ProfileEditor from "./ProfileEditor"
 import ProjectsEditor from "./ProjectsEditor"
+import SiteSettingsEditor from "./SiteSettingsEditor"
 
 interface SupabaseStatus {
   configured: boolean
   tablesReady: boolean
   hasSettings: boolean
   projectCount: number
+  experienceCount?: number
+  unreadMessages?: number
   error: string | null
 }
 
@@ -33,7 +45,13 @@ interface AdminSessionResponse {
   portfolio?: PortfolioData
 }
 
-type AdminTab = "profile" | "about" | "projects"
+type AdminTab =
+  | "profile"
+  | "about"
+  | "experience"
+  | "projects"
+  | "site"
+  | "inbox"
 
 export default function AdminDashboard() {
   const [loading, setLoading] = useState(true)
@@ -78,11 +96,17 @@ export default function AdminDashboard() {
     return data.url
   }
 
-  const saveSettings = async (profile: ProfileConfig, about: AboutConfig) => {
+  const saveSettings = async (input: {
+    profile: ProfileConfig
+    about: AboutConfig
+    seo: SeoConfig
+    socials: SocialsConfig
+    widgets: WidgetsConfig
+  }) => {
     const res = await fetch("/api/admin/settings", {
       method: "PUT",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ profile, about }),
+      body: JSON.stringify(input),
     })
     const data = (await res.json()) as { error?: string }
     if (!res.ok) {
@@ -130,6 +154,7 @@ export default function AdminDashboard() {
   const canPersist = Boolean(supabase?.configured && supabase?.tablesReady)
   const needsSeed =
     canPersist && (!supabase?.hasSettings || (supabase?.projectCount ?? 0) === 0)
+  const unreadCount = supabase?.unreadMessages ?? 0
 
   return (
     <div className="min-h-screen bg-zinc-50 px-4 py-8 text-zinc-900 dark:bg-neutral-900 dark:text-zinc-100 sm:px-8">
@@ -138,7 +163,7 @@ export default function AdminDashboard() {
           <div>
             <h1 className="text-xl font-bold">Dashboard Portfolio Dinamis</h1>
             <p className="text-xs text-zinc-500 dark:text-zinc-400">
-              Kelola Hero &amp; Profil, About &amp; Skills, serta daftar Projects.
+              Kelola Hero &amp; Profil, About &amp; Skills, Projects, SEO &amp; Sosial, serta Inbox Pesan.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-2">
@@ -229,22 +254,30 @@ export default function AdminDashboard() {
         <div className="flex flex-wrap gap-2">
           {(
             [
-              { id: "profile", label: "Hero & Profil" },
+              { id: "profile", label: "Hero, Profil & CV" },
               { id: "about", label: "About & Skills" },
+              { id: "experience", label: "Experience" },
               { id: "projects", label: "Projects" },
+              { id: "site", label: "SEO, Sosial & Widget" },
+              { id: "inbox", label: "Inbox Pesan", badge: unreadCount },
             ] as const
           ).map((tab) => (
             <button
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id)}
-              className={`rounded-xl px-4 py-2 text-sm font-medium transition ${
+              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-medium transition ${
                 activeTab === tab.id
                   ? "bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900"
                   : "border border-zinc-200 bg-white text-zinc-600 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-900"
               }`}
             >
-              {tab.label}
+              <span>{tab.label}</span>
+              {"badge" in tab && tab.badge > 0 && (
+                <span className="rounded-full bg-emerald-500 px-1.5 py-0.5 text-[10px] font-bold text-white">
+                  {tab.badge}
+                </span>
+              )}
             </button>
           ))}
         </div>
@@ -256,7 +289,13 @@ export default function AdminDashboard() {
               canPersist={canPersist}
               onUploadImage={handleUploadImage}
               onSave={(nextProfile) =>
-                saveSettings(nextProfile, portfolio.about)
+                saveSettings({
+                  profile: nextProfile,
+                  about: portfolio.about,
+                  seo: portfolio.seo,
+                  socials: portfolio.socials,
+                  widgets: portfolio.widgets,
+                })
               }
             />
           )}
@@ -266,8 +305,22 @@ export default function AdminDashboard() {
               about={portfolio.about}
               canPersist={canPersist}
               onSave={(nextAbout) =>
-                saveSettings(portfolio.profile, nextAbout)
+                saveSettings({
+                  profile: portfolio.profile,
+                  about: nextAbout,
+                  seo: portfolio.seo,
+                  socials: portfolio.socials,
+                  widgets: portfolio.widgets,
+                })
               }
+            />
+          )}
+
+          {activeTab === "experience" && (
+            <ExperienceEditor
+              experiences={portfolio.experiences}
+              canPersist={canPersist}
+              onRefresh={loadSession}
             />
           )}
 
@@ -279,9 +332,34 @@ export default function AdminDashboard() {
               onUploadImage={handleUploadImage}
             />
           )}
+
+          {activeTab === "site" && (
+            <SiteSettingsEditor
+              seo={portfolio.seo}
+              socials={portfolio.socials}
+              widgets={portfolio.widgets}
+              canPersist={canPersist}
+              onUploadImage={handleUploadImage}
+              onSave={(next) =>
+                saveSettings({
+                  profile: portfolio.profile,
+                  about: portfolio.about,
+                  seo: next.seo,
+                  socials: next.socials,
+                  widgets: next.widgets,
+                })
+              }
+            />
+          )}
+
+          {activeTab === "inbox" && (
+            <InboxViewer
+              canPersist={canPersist}
+              onUnreadChange={loadSession}
+            />
+          )}
         </div>
       </div>
     </div>
   )
 }
-

@@ -1,51 +1,46 @@
-import ContactEmail from "@/email"
-import { render } from "@react-email/render"
-import { NextRequest } from "next/server"
-import nodemailer from "nodemailer"
-import Mail from "nodemailer/lib/mailer"
-import { ReactElement } from "react"
+import { NextRequest, NextResponse } from "next/server"
+import { processContactSubmission } from "@/lib/contactService"
 
 export async function POST(req: NextRequest) {
-  const body = await req.json()
+  try {
+    const body = (await req.json()) as {
+      name?: string
+      email?: string
+      subject?: string
+      message?: string
+    }
 
-  const { name, email, message, subject } = body
+    const name = (body.name || "").trim()
+    const email = (body.email || "").trim()
+    const subject = (body.subject || "").trim()
+    const message = (body.message || "").trim()
 
-  const transporter = nodemailer.createTransport({
-    service: "gmail",
-    auth: {
-      user: process.env.NEXT_PUBLIC_EMAIL as string,
-      pass: process.env.NEXT_PUBLIC_PASSWORD as string,
-    },
-  })
+    if (!name || !email || !subject || message.length < 3) {
+      return NextResponse.json(
+        { error: "Semua field wajib diisi (pesan minimal 3 karakter)." },
+        { status: 400 }
+      )
+    }
 
-  const emailHtml = render(
-    ContactEmail({email, name, subject, message}) as ReactElement
-  )
-
-  const mailOptions: Mail.Options = {
-    from: email,
-    to: process.env.NEXT_PUBLIC_EMAIL as string,
-    subject: subject,
-    replyTo: email,
-    html: emailHtml,
-  }
-
-  const sendMailPromise = () =>
-    new Promise<string>((resolve, reject) => {
-      transporter.sendMail(mailOptions, (error, info) => {
-        if (error) {
-          reject(error)
-        } else {
-          resolve(info.response)
-        }
-      })
+    const result = await processContactSubmission({
+      name,
+      email,
+      subject,
+      message,
     })
 
-  try {
-    await sendMailPromise()
-    return new Response("Email sent", { status: 200 })
-  } catch (error) {
-    console.error(error)
-    return new Response("Error sending email", { status: 500 })
+    if (!result.ok) {
+      return NextResponse.json(
+        { error: result.error || "Gagal mengirim pesan." },
+        { status: 500 }
+      )
+    }
+
+    return NextResponse.json(result, { status: 200 })
+  } catch {
+    return NextResponse.json(
+      { error: "Permintaan tidak valid." },
+      { status: 400 }
+    )
   }
 }

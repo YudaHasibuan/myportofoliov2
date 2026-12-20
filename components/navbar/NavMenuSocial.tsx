@@ -47,7 +47,8 @@ export default function NavMenuSocial({
   return (
     <Link
       href={link}
-      target={title === "email" ? "_self" : "_blank"}
+      target={title.toLowerCase() === "email" ? "_self" : "_blank"}
+      rel={title.toLowerCase() === "email" ? undefined : "noopener noreferrer"}
       className={cn("group", classes)}
     >
       <p className="text-zinc-200 dark:text-zinc-800">{title}</p>

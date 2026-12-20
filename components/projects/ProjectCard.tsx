@@ -1,4 +1,4 @@
-import { GithubIcon, LinkIcon } from "lucide-react"
+import { ArrowUpRight, GithubIcon, LinkIcon } from "lucide-react"
 import Image from "next/image"
 import Link from "next/link"
 
@@ -14,6 +14,8 @@ import {
 } from "./animationCard"
 
 interface ProjectCardProps {
+  slug: string
+  category?: string
   title: string
   description: string
   image: string
@@ -23,6 +25,8 @@ interface ProjectCardProps {
 }
 
 export default function ProjectCard({
+  slug,
+  category,
   title,
   description,
   image,
@@ -46,7 +50,6 @@ export default function ProjectCard({
       animate={ctrls}
       initial="hidden"
       variants={projectCardAnimation}
-      aria-hidden="true"
       className="relative z-10 h-[550px] w-full items-stretch justify-center overflow-hidden rounded-3xl border border-foreground/20 bg-zinc-200 dark:bg-zinc-800"
     >
       <motion.div
@@ -69,13 +72,13 @@ export default function ProjectCard({
         animate={ctrls}
         initial="hidden"
         variants={projectCardLinksAnimation}
-        aria-hidden="true"
-        className="absolute left-0 top-0 ml-8 mt-6 flex items-center justify-center gap-4 lg:ml-14 lg:mt-10"
+        className="absolute left-0 top-0 ml-8 mt-6 flex flex-wrap items-center justify-start gap-3 lg:ml-14 lg:mt-10"
       >
         {repo && (
           <Link
             href={repo}
             target="_blank"
+            rel="noopener noreferrer"
             className="rounded-full bg-foreground p-2 transition-all duration-300 ease-in-out hover:bg-foreground/50"
             aria-label="Open Github Repo"
           >
@@ -86,33 +89,39 @@ export default function ProjectCard({
           <Link
             href={projectLink}
             target="_blank"
+            rel="noopener noreferrer"
             className="rounded-full bg-foreground p-2 transition-all duration-300 ease-in-out hover:bg-foreground/50"
             aria-label="Open Live Demo"
           >
             <LinkIcon className="h-6 w-6 text-zinc-100 dark:text-zinc-800 md:h-8 md:w-8 lg:h-10 lg:w-10" />
           </Link>
         )}
+        {category && (
+          <span className="rounded-full border border-foreground/20 bg-zinc-50/80 px-3 py-1 text-xs font-semibold text-foreground dark:bg-zinc-900/70">
+            {category}
+          </span>
+        )}
       </motion.div>
 
-      <div className="absolute left-10 top-32 mb-10 ml-0 text-foreground lg:top-52 lg:mb-14 lg:ml-4">
-        <h3 className="max-w-[90%] text-5xl font-bold leading-none text-foreground md:text-4xl md:leading-none lg:max-w-[450px] lg:text-5xl lg:leading-none">
-          <motion.span
-            ref={ref}
-            animate={ctrls}
-            initial="hidden"
-            variants={projectCardTitleAnimation}
-            aria-hidden="true"
-          >
-            {title}
-          </motion.span>
+      <div className="absolute left-10 top-28 mb-10 ml-0 text-foreground lg:top-44 lg:mb-14 lg:ml-4">
+        <h3 className="max-w-[90%] text-4xl font-bold leading-none text-foreground md:text-4xl md:leading-none lg:max-w-[450px] lg:text-5xl lg:leading-none">
+          <Link href={`/projects/${slug}`} className="hover:underline">
+            <motion.span
+              ref={ref}
+              animate={ctrls}
+              initial="hidden"
+              variants={projectCardTitleAnimation}
+            >
+              {title}
+            </motion.span>
+          </Link>
         </h3>
-        <p className="mt-4 w-[90%] max-w-[454px] text-xs font-semibold text-foreground/50">
+        <p className="mt-4 w-[90%] max-w-[454px] text-xs font-semibold text-foreground/60">
           <motion.span
             ref={ref}
             animate={ctrls}
             initial="hidden"
             variants={projectCardDescriptionAnimation}
-            aria-hidden="true"
           >
             {description}
           </motion.span>
@@ -122,18 +131,27 @@ export default function ProjectCard({
           animate={ctrls}
           initial="hidden"
           variants={projectCardTechAnimation}
-          aria-hidden="true"
-          className="mt-9 flex gap-4"
+          className="mt-6 flex flex-wrap gap-3"
         >
-          {tech.map((tech, index) => (
+          {tech.map((t, index) => (
             <p
               key={index}
               className="text-xs font-semibold text-foreground/50 md:text-sm"
             >
-              {tech}
+              {t}
             </p>
           ))}
         </motion.div>
+
+        <div className="mt-5">
+          <Link
+            href={`/projects/${slug}`}
+            className="inline-flex items-center gap-1.5 rounded-full bg-foreground px-4 py-1.5 text-xs font-semibold text-zinc-100 transition hover:opacity-80 dark:text-zinc-900"
+          >
+            <span>Lihat Studi Kasus</span>
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </Link>
+        </div>
       </div>
     </motion.div>
   )

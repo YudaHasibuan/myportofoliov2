@@ -1,6 +1,6 @@
 import { useAnimation, useInView, motion } from "framer-motion"
 import { useTheme } from "next-themes"
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
 import GitHubCalendar from "react-github-calendar"
 
 interface GithubGraphProps {
@@ -11,6 +11,11 @@ export default function GithubGraph({
   username = "YudaHasibuan23",
 }: GithubGraphProps) {
   const { resolvedTheme } = useTheme()
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   const ref = useRef<HTMLDivElement | null>(null)
   const inView = useInView(ref)
@@ -45,17 +50,21 @@ export default function GithubGraph({
       initial="hidden"
       animate={ctrls}
       variants={AnimationGithub}
-      className="flex items-center justify-center rounded-xl bg-zinc-200 p-4 dark:bg-zinc-800"
+      className="flex min-h-[180px] items-center justify-center rounded-xl bg-zinc-200 p-4 dark:bg-zinc-800"
     >
-      <GitHubCalendar
-        username={username || "YudaHasibuan23"}
-        labels={{
-          totalCount: "{{count}} contributions in the last half year",
-        }}
-        colorScheme={resolvedTheme === "dark" ? "dark" : "light"}
-        showWeekdayLabels
-        weekStart={1}
-      />
+      {mounted ? (
+        <GitHubCalendar
+          username={username || "YudaHasibuan23"}
+          labels={{
+            totalCount: "{{count}} contributions in the last half year",
+          }}
+          colorScheme={resolvedTheme === "dark" ? "dark" : "light"}
+          showWeekdayLabels
+          weekStart={1}
+        />
+      ) : (
+        <div className="h-[140px] w-full animate-pulse rounded-lg bg-zinc-300/60 dark:bg-zinc-700/40" />
+      )}
     </motion.div>
   )
 }

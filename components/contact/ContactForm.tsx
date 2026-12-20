@@ -1,28 +1,65 @@
 "use client"
 
-import { formSubmission } from "@/actions/formAction"
+import { ContactFormState, formSubmission } from "@/actions/formAction"
+import useIsomorphicLayoutEffect from "@/hooks/UseIsomorphicLayoutEffect"
 import gsap from "gsap"
 import { ScrollTrigger } from "gsap/ScrollTrigger"
-import { Loader, Mail } from "lucide-react"
-import { useRef } from "react"
+import { CheckCircle2, Loader, Mail } from "lucide-react"
+import { useEffect, useRef } from "react"
 import { useFormState, useFormStatus } from "react-dom"
 import MagneticEffect from "../providers/MagneticEffect"
 import { Button } from "../ui/button"
 import ContactFormLine from "./ContactFormLine"
-import useIsomorphicLayoutEffect from "@/hooks/UseIsomorphicLayoutEffect"
+
+const INITIAL_STATE: ContactFormState = {
+  status: "idle",
+  errors: {
+    email: false,
+    name: false,
+    message: false,
+    subject: false,
+  },
+}
+
+function SubmitButton() {
+  const { pending } = useFormStatus()
+
+  return (
+    <Button
+      type="submit"
+      disabled={pending}
+      aria-disabled={pending}
+      variant="outline"
+      size="lg"
+      className="mt-6"
+    >
+      <MagneticEffect>
+        {pending ? (
+          <div className="inline-flex items-center gap-x-2">
+            <Loader className="h-6 w-6 animate-spin" />
+            <span>Sending ...</span>
+          </div>
+        ) : (
+          <div className="inline-flex items-center gap-x-2">
+            <Mail className="h-6 w-6" />
+            <span>Send</span>
+          </div>
+        )}
+      </MagneticEffect>
+    </Button>
+  )
+}
 
 export default function ContactForm() {
   const el = useRef<HTMLDivElement | null>(null)
   const formEl = useRef<HTMLFormElement | null>(null)
-  const { pending } = useFormStatus()
-  const [state, formAction] = useFormState(formSubmission, {
-    errors: {
-      email: false,
-      name: false,
-      message: false,
-      subject: false,
-    },
-  })
+  const [state, formAction] = useFormState(formSubmission, INITIAL_STATE)
+
+  useEffect(() => {
+    if (state.status === "success") {
+      formEl.current?.reset()
+    }
+  }, [state])
 
   useIsomorphicLayoutEffect(() => {
     gsap.registerPlugin(ScrollTrigger)
@@ -65,21 +102,7 @@ export default function ContactForm() {
       ref={el}
       className="mx-auto mb-12 flex w-full max-w-[90rem] flex-col gap-3 text-4xl"
     >
-      <form
-        ref={formEl}
-        action={async function (formData) {
-          await formAction(formData)
-
-          if (
-            errors.email === false &&
-            errors.name === false &&
-            errors.message === false &&
-            errors.subject === false
-          ) {
-            formEl.current?.reset()
-          }
-        }}
-      >
+      <form ref={formEl} action={formAction}>
         <div className="group">
           <div className="relative overflow-hidden">
             <input
@@ -128,7 +151,7 @@ export default function ContactForm() {
             />
             <ContactFormLine inputId={3} hasError={errors.subject} />
           </div>
-          {errors.email && (
+          {errors.subject && (
             <span className="block text-sm font-light text-red-500 lg:text-base">
               Please enter a valid subject
             </span>
@@ -150,26 +173,21 @@ export default function ContactForm() {
             </span>
           )}
         </div>
-        <Button
-          aria-disabled={pending}
-          variant="outline"
-          size="lg"
-          className="mt-6"
-        >
-          <MagneticEffect>
-            {pending === true ? (
-              <div className="inline-flex items-center gap-x-2">
-                <Loader className="h-6 w-6 animate-spin" />
-                <span>Sending ...</span>
-              </div>
-            ) : (
-              <div className="inline-flex items-center gap-x-2">
-                <Mail className="h-6 w-6" />
-                <span>Send</span>
-              </div>
-            )}
-          </MagneticEffect>
-        </Button>
+
+        {state.status === "success" && state.feedback && (
+          <div className="mt-4 flex items-center gap-2 rounded-lg border border-emerald-500/40 bg-emerald-500/10 px-4 py-2.5 text-sm font-medium text-emerald-400 dark:text-emerald-700">
+            <CheckCircle2 className="h-4 w-4 shrink-0" />
+            <span>{state.feedback}</span>
+          </div>
+        )}
+
+        {state.status === "error" && state.feedback && (
+          <p className="mt-4 text-sm font-medium text-red-400 dark:text-red-600">
+            {state.feedback}
+          </p>
+        )}
+
+        <SubmitButton />
       </form>
     </div>
   )

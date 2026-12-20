@@ -1,7 +1,7 @@
 import { Discord } from "@/types/discord"
 import useSWR from "swr"
 
-export function useGetDataDiscordServer() {
+export function useGetDataDiscordServer(guildId: string) {
   const fetcher = (url: string) =>
     fetch(url).then(async (res) => {
       if (res.ok) return res.json()
@@ -9,7 +9,7 @@ export function useGetDataDiscordServer() {
     })
 
   const { data, error, isLoading } = useSWR<Discord>(
-    "https://discord.com/api/guilds/1172202073216000011/widget.json",
+    guildId ? `https://discord.com/api/guilds/${guildId}/widget.json` : null,
     fetcher,
     process.env.NODE_ENV === "production" ? { refreshInterval: 3000 } : {}
   )

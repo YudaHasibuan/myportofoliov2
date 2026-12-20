@@ -1,7 +1,16 @@
-import { AboutConfig, PortfolioData, ProfileConfig, ProjectItem } from "@/types/portfolio"
+import {
+  AboutConfig,
+  ExperienceItem,
+  PortfolioData,
+  ProfileConfig,
+  ProjectItem,
+  SeoConfig,
+  SocialsConfig,
+  WidgetsConfig,
+} from "@/types/portfolio"
 
 export const DEFAULT_PROFILE: ProfileConfig = {
-  brandName: "coding with me",
+  brandName: "M Yuda Hasibuan",
   heroName: " MYuda Hasibuan",
   heroImage: "/images/og-images.jpg",
   heroImageAlt: "M Yuda Hasibuan",
@@ -10,6 +19,8 @@ export const DEFAULT_PROFILE: ProfileConfig = {
   locationLine1: "Locate",
   locationLine2: "in Lhoksumawe",
   locationLine3: "Aceh, Indonesia",
+  cvUrl: "",
+  cvLabel: "Download CV",
 }
 
 export const DEFAULT_ABOUT: AboutConfig = {
@@ -48,6 +59,76 @@ export const DEFAULT_ABOUT: AboutConfig = {
   githubUsername: "YudaHasibuan23",
 }
 
+export const DEFAULT_SEO: SeoConfig = {
+  siteTitle: "M Yuda Hasibuan | Frontend Web Developer",
+  titleTemplate: "M Yuda Hasibuan | %s",
+  description:
+    "Frontend Web Developer dengan spesialisasi React, Next.js, Three.js, dan pengembangan web interaktif.",
+  siteUrl: "https://myportofoliov2.vercel.app",
+  ogImage: "/images/og-images.jpg",
+  twitterHandle: "@yudahasibuan23",
+  keywords: [
+    "M Yuda Hasibuan",
+    "Yuda Hasibuan",
+    "Frontend Web Developer",
+    "Next.js Developer",
+    "React Developer",
+    "Three.js Portfolio",
+    "Indonesia Web Developer",
+  ],
+}
+
+export const DEFAULT_SOCIALS: SocialsConfig = {
+  githubUrl: "https://github.com/YudaHasibuan23",
+  linkedinUrl: "https://www.linkedin.com/in/yuda-hasibuan23/",
+  instagramUrl: "https://instagram.com/yudahasibuan.23",
+  tiktokUrl: "https://www.tiktok.com/@code_byte_.code",
+  tiktokUniqueId: "code_byte_.code",
+  email: "muhammad.210170104@mhs.unimal.ac.id",
+  discordGuildId: "1172202073216000011",
+}
+
+export const DEFAULT_WIDGETS: WidgetsConfig = {
+  showGithubGraph: true,
+  showSpotify: true,
+  showTiktok: true,
+  showDiscord: true,
+  showPreloader: true,
+}
+
+export const DEFAULT_EXPERIENCES: ExperienceItem[] = [
+  {
+    id: "default-exp-1",
+    category: "work",
+    title: "Freelance Frontend Web Developer",
+    organization: "Independent / Remote",
+    period: "2023 - Sekarang",
+    location: "Lhokseumawe, Aceh",
+    description:
+      "Merancang dan membangun website interaktif, landing page, serta aplikasi web modern berbasis React.js, Next.js, dan Three.js untuk berbagai kebutuhan klien.",
+    highlights: [
+      "Membangun UI responsif dengan Tailwind CSS & Framer Motion",
+      "Integrasi API REST, Supabase, dan optimasi performa Web Vitals",
+    ],
+    sortOrder: 0,
+  },
+  {
+    id: "default-exp-2",
+    category: "education",
+    title: "S1 Teknik Informatika",
+    organization: "Universitas Malikussaleh",
+    period: "2021 - Sekarang",
+    location: "Aceh Utara, Indonesia",
+    description:
+      "Fokus pada pengembangan perangkat lunak web, machine learning (CNN / computer vision), dan keamanan jaringan.",
+    highlights: [
+      "Pengembangan model deteksi citra medis menggunakan Keras VGG-16",
+      "Eksplorasi keamanan siber dan otomasi skrip Python",
+    ],
+    sortOrder: 1,
+  },
+]
+
 export const DEFAULT_PROJECTS: ProjectItem[] = [
   {
     id: "default-project-1",
@@ -59,6 +140,17 @@ export const DEFAULT_PROJECTS: ProjectItem[] = [
     tech: ["React", "TypeScript", "Next.js", "TailwindCSS"],
     linkProject: "https://github.com/YudaHasibuan23/AI-Sumz",
     repo: "https://github.com/YudaHasibuan23",
+    category: "Web Dev",
+    role: "Fullstack Frontend Developer",
+    period: "2024",
+    highlights: [
+      "Ringkasan artikel otomatis berbasis URL menggunakan AI",
+      "Dukungan terjemahan langsung ke Bahasa Indonesia",
+      "Riwayat ringkasan tersimpan lokal untuk akses cepat",
+    ],
+    caseStudy:
+      "Membaca artikel teknis panjang berbahasa asing sering memakan waktu. Summerize AI Artikel dibangun untuk mengekstrak poin inti artikel hanya dari URL lalu menerjemahkannya secara otomatis ke Bahasa Indonesia dengan antarmuka yang cepat dan ringan.",
+    gallery: [],
     sortOrder: 0,
   },
   {
@@ -71,6 +163,16 @@ export const DEFAULT_PROJECTS: ProjectItem[] = [
     tech: ["Python", "Shell"],
     linkProject: "https://github.com/YudaHasibuan23/Alat-penetrasi-multihacking",
     repo: "https://github.com/YudaHasibuan23",
+    category: "Cyber Security",
+    role: "Security Tool Developer",
+    period: "2024",
+    highlights: [
+      "Menu CLI terpadu untuk modul pemindaian jaringan & web",
+      "Otomasi instalasi dan eksekusi utilitas berbasis Python & Shell",
+    ],
+    caseStudy:
+      "Dalam pengujian keamanan jaringan dan pembelajaran penetration testing, penggunaan banyak skrip terpisah sering tidak efisien. Tool ini menyatukan berbagai modul diagnostik dan pemindaian ke dalam satu antarmuka terminal terstruktur untuk tujuan edukasi dan audit sistem berizin.",
+    gallery: [],
     sortOrder: 1,
   },
   {
@@ -83,6 +185,16 @@ export const DEFAULT_PROJECTS: ProjectItem[] = [
     tech: ["Jupyter Notebook", "Javascript", "Python", "HTML", "CSS"],
     linkProject: "https://google.com",
     repo: "https://github.com/YudaHasibuan23",
+    category: "AI / ML",
+    role: "ML & Web Integrator",
+    period: "2024",
+    highlights: [
+      "Transfer learning arsitektur CNN VGG-16 dengan Keras/TensorFlow",
+      "Antarmuka web untuk unggah sampel citra MRI dan tampilkan hasil prediksi",
+    ],
+    caseStudy:
+      "Proyek ini mengimplementasikan Convolutional Neural Network (CNN) dengan arsitektur VGG-16 untuk mengklasifikasikan citra MRI otak guna membantu identifikasi awal indikasi tumor/kanker otak.",
+    gallery: [],
     sortOrder: 2,
   },
   {
@@ -95,6 +207,16 @@ export const DEFAULT_PROJECTS: ProjectItem[] = [
     tech: ["Python", "JavaScript", "Shell"],
     linkProject: "https://github.com/YudaHasibuan23/Custom-Privacy-Sofware",
     repo: "https://github.com/YudaHasibuan23",
+    category: "Cyber Security",
+    role: "Creator & Developer",
+    period: "2023",
+    highlights: [
+      "Konfigurasi privasi jaringan cepat dari satu antarmuka sederhana",
+      "Dirancang ringan untuk lingkungan Linux",
+    ],
+    caseStudy:
+      "Who Am I dikembangkan untuk memudahkan pengguna mengelola lapisan privasi dan anonimitas di sistem operasi mereka melalui alur perintah yang ringkas dan mudah dipahami.",
+    gallery: [],
     sortOrder: 3,
   },
 ]
@@ -102,7 +224,10 @@ export const DEFAULT_PROJECTS: ProjectItem[] = [
 export const DEFAULT_PORTFOLIO: PortfolioData = {
   profile: DEFAULT_PROFILE,
   about: DEFAULT_ABOUT,
+  seo: DEFAULT_SEO,
+  socials: DEFAULT_SOCIALS,
+  widgets: DEFAULT_WIDGETS,
+  experiences: DEFAULT_EXPERIENCES,
   projects: DEFAULT_PROJECTS,
   source: "fallback",
 }
-

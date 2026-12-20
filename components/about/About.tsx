@@ -1,4 +1,5 @@
-import { AboutConfig } from "@/types/portfolio"
+import { FileDown } from "lucide-react"
+import { AboutConfig, SocialsConfig, WidgetsConfig } from "@/types/portfolio"
 import AboutGlobeAnimate from "./AboutGlobeAnimate"
 import AnimateBody from "./AnimateBody"
 import AnimateHeading from "./AnimateHeading"
@@ -9,9 +10,19 @@ import SocialMedia from "./SocialMedia"
 
 interface AboutProps {
   about: AboutConfig
+  socials: SocialsConfig
+  widgets: WidgetsConfig
+  cvUrl?: string
+  cvLabel?: string
 }
 
-export default function About({ about }: AboutProps) {
+export default function About({
+  about,
+  socials,
+  widgets,
+  cvUrl,
+  cvLabel = "Download CV",
+}: AboutProps) {
   return (
     <section
       id="about"
@@ -37,11 +48,29 @@ export default function About({ about }: AboutProps) {
                 delay={1.5 + index * 0.25}
               />
             ))}
+
+            {cvUrl && (
+              <div className="pt-2">
+                <a
+                  href={cvUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  download
+                  className="inline-flex items-center gap-2 rounded-full bg-zinc-900 px-5 py-2.5 text-sm font-semibold text-zinc-50 transition hover:bg-zinc-700 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-300"
+                >
+                  <FileDown className="h-4 w-4" />
+                  <span>{cvLabel || "Download CV"}</span>
+                </a>
+              </div>
+            )}
           </div>
 
           <div className="mb-24 flex w-full flex-col gap-4 leading-relaxed tracking-wide sm:mb-32 md:mb-40 md:gap-6 md:leading-relaxed lg:mb-16 lg:max-w-[90%]">
             {about.skillGroups.map((group, groupIndex) => (
-              <div key={group.id || groupIndex} className="flex flex-col gap-4 md:gap-3">
+              <div
+                key={group.id || groupIndex}
+                className="flex flex-col gap-4 md:gap-3"
+              >
                 <AnimateHeading
                   title={group.title}
                   delay={groupIndex === 0 ? 0.5 : 1.4}
@@ -60,8 +89,10 @@ export default function About({ about }: AboutProps) {
         </div>
 
         <div className="flex w-full flex-col justify-between gap-4 lg:max-w-[1200px] ">
-          <GithubGraph username={about.githubUsername} />
-          <SocialMedia />
+          {widgets.showGithubGraph && (
+            <GithubGraph username={about.githubUsername} />
+          )}
+          <SocialMedia socials={socials} widgets={widgets} />
         </div>
       </div>
     </section>

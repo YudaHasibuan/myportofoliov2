@@ -1,12 +1,17 @@
 import { GithubIcon, InstagramIcon, LinkedinIcon, MailIcon } from "lucide-react"
 import Link from "next/link"
+import { SocialsConfig } from "@/types/portfolio"
 import MagneticEffect from "../providers/MagneticEffect"
 import ContactLink from "./ContactLink"
 import ContactTitle from "./ContactTitle"
 import ContactForm from "./ContactForm"
 import ContactRounded from "./ContactRounded"
 
-export default function Contact() {
+interface ContactProps {
+  socials: SocialsConfig
+}
+
+export default function Contact({ socials }: ContactProps) {
   return (
     <section
       id="contact"
@@ -19,46 +24,56 @@ export default function Contact() {
           <ContactForm />
           <div className="flex w-full justify-between py-12">
             <div>
-              <p className="mb-4 text-xl font-semibold text-zinc-200 dark:text-zinc-800">
-                Github
-              </p>
-              <Link
-                href="https://github.com/YudaHasibuan23"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Github Link"
-              >
-                <MagneticEffect>
-                  <GithubIcon className="h-8 w-8 text-zinc-100 dark:text-zinc-800" />
-                </MagneticEffect>
-              </Link>
+              {socials.githubUrl && (
+                <>
+                  <p className="mb-4 text-xl font-semibold text-zinc-200 dark:text-zinc-800">
+                    Github
+                  </p>
+                  <Link
+                    href={socials.githubUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label="Github Link"
+                  >
+                    <MagneticEffect>
+                      <GithubIcon className="h-8 w-8 text-zinc-100 dark:text-zinc-800" />
+                    </MagneticEffect>
+                  </Link>
+                </>
+              )}
             </div>
             <div className="flex flex-col items-end">
               <p className="mb-4 text-xl font-semibold text-zinc-200 dark:text-zinc-800">
                 Links
               </p>
               <div className="flex items-center gap-x-2">
-                <ContactLink
-                  href="https://instagram.com/yudahasibuan.23"
-                  label="Instagram"
-                  icon={
-                    <InstagramIcon className="text-zinc-200 dark:text-zinc-800" />
-                  }
-                />
-                <ContactLink
-                  href="mailto:muhammad.210170104@mhs.unimal.ac.id"
-                  label="Email"
-                  icon={
-                    <MailIcon className="text-zinc-200 dark:text-zinc-800" />
-                  }
-                />
-                <ContactLink
-                  href="https://www.linkedin.com/in/yuda-hasibuan23/"
-                  label="LinkedIn"
-                  icon={
-                    <LinkedinIcon className="text-zinc-200 dark:text-zinc-800" />
-                  }
-                />
+                {socials.instagramUrl && (
+                  <ContactLink
+                    href={socials.instagramUrl}
+                    label="Instagram"
+                    icon={
+                      <InstagramIcon className="text-zinc-200 dark:text-zinc-800" />
+                    }
+                  />
+                )}
+                {socials.email && (
+                  <ContactLink
+                    href={`mailto:${socials.email}`}
+                    label="Email"
+                    icon={
+                      <MailIcon className="text-zinc-200 dark:text-zinc-800" />
+                    }
+                  />
+                )}
+                {socials.linkedinUrl && (
+                  <ContactLink
+                    href={socials.linkedinUrl}
+                    label="LinkedIn"
+                    icon={
+                      <LinkedinIcon className="text-zinc-200 dark:text-zinc-800" />
+                    }
+                  />
+                )}
               </div>
             </div>
           </div>

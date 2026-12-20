@@ -1,10 +1,16 @@
 import React, { useRef } from "react"
+import { SocialsConfig, WidgetsConfig } from "@/types/portfolio"
 import Spotify from "./Spotify"
 import TiktokEmbed from "./TiktokEmbed"
 import DiscordServer from "./DiscordServer"
 import { useAnimation, useInView, motion } from "framer-motion"
 
-export default function SocialMedia() {
+interface SocialMediaProps {
+  socials: SocialsConfig
+  widgets: WidgetsConfig
+}
+
+export default function SocialMedia({ socials, widgets }: SocialMediaProps) {
   const ref = useRef<HTMLDivElement | null>(null)
   const inView = useInView(ref)
   const ctrls = useAnimation()
@@ -31,6 +37,10 @@ export default function SocialMedia() {
     },
   }
 
+  const anyVisible =
+    widgets.showSpotify || widgets.showTiktok || widgets.showDiscord
+  if (!anyVisible) return null
+
   return (
     <motion.div
       ref={ref}
@@ -40,9 +50,16 @@ export default function SocialMedia() {
       variants={AnimationSocialMedia}
       className="flex w-full flex-col justify-between gap-4 lg:flex-row"
     >
-      <Spotify />
-      <TiktokEmbed />
-      <DiscordServer />
+      {widgets.showSpotify && <Spotify />}
+      {widgets.showTiktok && (
+        <TiktokEmbed
+          tiktokUrl={socials.tiktokUrl}
+          tiktokUniqueId={socials.tiktokUniqueId}
+        />
+      )}
+      {widgets.showDiscord && (
+        <DiscordServer guildId={socials.discordGuildId} />
+      )}
     </motion.div>
   )
 }

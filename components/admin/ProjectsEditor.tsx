@@ -4,6 +4,7 @@ import {
   ArrowDown,
   ArrowUp,
   ExternalLink,
+  FileText,
   Github,
   Pencil,
   Plus,
@@ -12,6 +13,7 @@ import {
   Upload,
   X,
 } from "lucide-react"
+import Link from "next/link"
 import { ChangeEvent, FormEvent, useState } from "react"
 import { Button } from "@/components/ui/button"
 import { ProjectItem } from "@/types/portfolio"
@@ -26,9 +28,15 @@ interface ProjectsEditorProps {
 interface ProjectFormState {
   id?: string
   slug: string
+  category: string
   title: string
+  role: string
+  period: string
   description: string
+  caseStudy: string
+  highlightsText: string
   image: string
+  galleryText: string
   techInput: string
   linkProject: string
   repo: string
@@ -36,9 +44,15 @@ interface ProjectFormState {
 
 const EMPTY_FORM: ProjectFormState = {
   slug: "",
+  category: "Web Dev",
   title: "",
+  role: "",
+  period: "",
   description: "",
+  caseStudy: "",
+  highlightsText: "",
   image: "/images/project-1.png",
+  galleryText: "",
   techInput: "",
   linkProject: "",
   repo: "",
@@ -53,6 +67,7 @@ export default function ProjectsEditor({
   const [editing, setEditing] = useState<ProjectFormState | null>(null)
   const [saving, setSaving] = useState(false)
   const [uploading, setUploading] = useState(false)
+  const [uploadingGallery, setUploadingGallery] = useState(false)
   const [feedback, setFeedback] = useState<string | null>(null)
 
   const openCreate = () => {
@@ -65,9 +80,15 @@ export default function ProjectsEditor({
     setEditing({
       id: project.id,
       slug: project.slug,
+      category: project.category || "Web Dev",
       title: project.title,
+      role: project.role || "",
+      period: project.period || "",
       description: project.description,
+      caseStudy: project.caseStudy || "",
+      highlightsText: (project.highlights || []).join("\n"),
       image: project.image,
+      galleryText: (project.gallery || []).join("\n"),
       techInput: project.tech.join(", "),
       linkProject: project.linkProject,
       repo: project.repo,
@@ -83,13 +104,40 @@ export default function ProjectsEditor({
     try {
       const url = await onUploadImage(file, "projects")
       setEditing((prev) => (prev ? { ...prev, image: url } : null))
-      setFeedback("Gambar proyek berhasil diunggah.")
+      setFeedback("Gambar utama proyek berhasil diunggah.")
     } catch (err) {
       setFeedback(
         err instanceof Error ? err.message : "Gagal mengunggah gambar."
       )
     } finally {
       setUploading(false)
+      e.target.value = ""
+    }
+  }
+
+  const handleGalleryUpload = async (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0]
+    if (!file || !editing) return
+
+    setUploadingGallery(true)
+    setFeedback(null)
+    try {
+      const url = await onUploadImage(file, "projects-gallery")
+      setEditing((prev) => {
+        if (!prev) return null
+        const existing = prev.galleryText
+          .split("\n")
+          .map((x) => x.trim())
+          .filter(Boolean)
+        return { ...prev, galleryText: [...existing, url].join("\n") }
+      })
+      setFeedback("Screenshot ditambahkan ke galeri proyek.")
+    } catch (err) {
+      setFeedback(
+        err instanceof Error ? err.message : "Gagal mengunggah screenshot."
+      )
+    } finally {
+      setUploadingGallery(false)
       e.target.value = ""
     }
   }
@@ -103,9 +151,21 @@ export default function ProjectsEditor({
 
     const payload = {
       slug: editing.slug,
+      category: editing.category || "Web Dev",
       title: editing.title,
+      role: editing.role,
+      period: editing.period,
       description: editing.description,
+      caseStudy: editing.caseStudy,
+      highlights: editing.highlightsText
+        .split("\n")
+        .map((line) => line.trim())
+        .filter(Boolean),
       image: editing.image,
+      gallery: editing.galleryText
+        .split("\n")
+        .map((line) => line.trim())
+        .filter(Boolean),
       tech: editing.techInput
         .split(",")
         .map((t) => t.trim())
@@ -200,7 +260,7 @@ export default function ProjectsEditor({
             Daftar Proyek ({projects.length})
           </h3>
           <p className="text-xs text-zinc-500 dark:text-zinc-400">
-            Tambah, edit, hapus, atau ubah urutan proyek yang tampil di halaman utama.
+            Kelola proyek, kategori filter, studi kasus (/projects/[slug]), dan galeri screenshot.
           </p>
         </div>
         <Button
@@ -257,7 +317,7 @@ export default function ProjectsEditor({
 
             <div>
               <label className="mb-1 block text-xs font-medium">
-                Slug (opsional)
+                Slug URL (/projects/slug)
               </label>
               <input
                 type="text"
@@ -269,12 +329,56 @@ export default function ProjectsEditor({
                 className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-950"
               />
             </div>
+
+            <div>
+              <label className="mb-1 block text-xs font-medium">
+                Kategori (untuk filter)
+              </label>
+              <input
+                type="text"
+                value={editing.category}
+                onChange={(e) =>
+                  setEditing({ ...editing, category: e.target.value })
+                }
+                placeholder="Web Dev / AI / ML / Cyber Security"
+                className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-950"
+              />
+            </div>
+
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="mb-1 block text-xs font-medium">Peran</label>
+                <input
+                  type="text"
+                  value={editing.role}
+                  onChange={(e) =>
+                    setEditing({ ...editing, role: e.target.value })
+                  }
+                  placeholder="Frontend Dev"
+                  className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-950"
+                />
+              </div>
+              <div>
+                <label className="mb-1 block text-xs font-medium">Tahun</label>
+                <input
+                  type="text"
+                  value={editing.period}
+                  onChange={(e) =>
+                    setEditing({ ...editing, period: e.target.value })
+                  }
+                  placeholder="2024"
+                  className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-950"
+                />
+              </div>
+            </div>
           </div>
 
           <div>
-            <label className="mb-1 block text-xs font-medium">Deskripsi</label>
+            <label className="mb-1 block text-xs font-medium">
+              Ringkasan Deskripsi (tampil di kartu beranda)
+            </label>
             <textarea
-              rows={3}
+              rows={2}
               value={editing.description}
               onChange={(e) =>
                 setEditing({ ...editing, description: e.target.value })
@@ -282,6 +386,66 @@ export default function ProjectsEditor({
               required
               className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-950"
             />
+          </div>
+
+          <div>
+            <label className="mb-1 block text-xs font-medium">
+              Studi Kasus &amp; Detail Lengkap (tampil di /projects/[slug])
+            </label>
+            <textarea
+              rows={4}
+              value={editing.caseStudy}
+              onChange={(e) =>
+                setEditing({ ...editing, caseStudy: e.target.value })
+              }
+              placeholder="Jelaskan masalah yang diselesaikan, arsitektur, dan hasil proyek..."
+              className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-950"
+            />
+          </div>
+
+          <div className="grid gap-4 md:grid-cols-2">
+            <div>
+              <label className="mb-1 block text-xs font-medium">
+                Fitur Utama / Highlights (1 baris = 1 poin)
+              </label>
+              <textarea
+                rows={3}
+                value={editing.highlightsText}
+                onChange={(e) =>
+                  setEditing({ ...editing, highlightsText: e.target.value })
+                }
+                placeholder="Autentikasi aman&#10;Integrasi API real-time"
+                className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-950"
+              />
+            </div>
+
+            <div>
+              <div className="mb-1 flex items-center justify-between">
+                <label className="text-xs font-medium">
+                  Galeri Screenshot (1 URL per baris)
+                </label>
+                <label className="inline-flex cursor-pointer items-center gap-1 text-[11px] font-medium underline">
+                  <Upload className="h-3 w-3" />
+                  {uploadingGallery ? "Mengunggah..." : "Upload Screenshot"}
+                  <input
+                    type="file"
+                    accept="image/*"
+                    onChange={handleGalleryUpload}
+                    disabled={uploadingGallery || !canPersist}
+                    className="hidden"
+                  />
+                </label>
+              </div>
+              <textarea
+                rows={3}
+                value={editing.galleryText}
+                onChange={(e) =>
+                  setEditing({ ...editing, galleryText: e.target.value })
+                }
+                placeholder="https://..."
+                className="w-full rounded-lg border border-zinc-300 bg-white px-3 py-2 text-sm dark:border-zinc-700 dark:bg-zinc-950"
+              />
+            </div>
           </div>
 
           <div className="grid gap-4 md:grid-cols-2">
@@ -302,7 +466,7 @@ export default function ProjectsEditor({
 
             <div>
               <label className="mb-1 block text-xs font-medium">
-                URL Gambar / Path
+                URL Gambar Cover / Path
               </label>
               <div className="flex gap-2">
                 <input
@@ -386,6 +550,16 @@ export default function ProjectsEditor({
               className="h-24 w-full rounded-lg border border-zinc-200 object-cover dark:border-zinc-700 sm:w-36"
             />
             <div className="min-w-0 flex-1 space-y-1.5">
+              <div className="flex flex-wrap items-center gap-2">
+                <span className="rounded-full bg-zinc-200 px-2.5 py-0.5 text-[10px] font-semibold dark:bg-zinc-800">
+                  {project.category || "Web Dev"}
+                </span>
+                {project.period && (
+                  <span className="text-[11px] text-zinc-500">
+                    {project.period}
+                  </span>
+                )}
+              </div>
               <h4 className="truncate text-sm font-semibold">{project.title}</h4>
               <p className="line-clamp-2 text-xs text-zinc-500 dark:text-zinc-400">
                 {project.description}
@@ -400,7 +574,14 @@ export default function ProjectsEditor({
                   </span>
                 ))}
               </div>
-              <div className="flex items-center gap-3 pt-1 text-xs text-zinc-500">
+              <div className="flex flex-wrap items-center gap-3 pt-1 text-xs text-zinc-500">
+                <Link
+                  href={`/projects/${project.slug}`}
+                  target="_blank"
+                  className="inline-flex items-center gap-1 hover:underline"
+                >
+                  <FileText className="h-3.5 w-3.5" /> Studi Kasus
+                </Link>
                 {project.repo && (
                   <a
                     href={project.repo}
@@ -472,4 +653,3 @@ export default function ProjectsEditor({
     </div>
   )
 }
-

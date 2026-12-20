@@ -29,10 +29,17 @@ export async function POST(req: NextRequest) {
       tech: Array.isArray(body.tech) ? body.tech : [],
       linkProject: body.linkProject || "",
       repo: body.repo || "",
+      category: body.category || "Web Dev",
+      role: body.role || "",
+      period: body.period || "",
+      highlights: Array.isArray(body.highlights) ? body.highlights : [],
+      caseStudy: body.caseStudy || "",
+      gallery: Array.isArray(body.gallery) ? body.gallery : [],
       sortOrder: body.sortOrder,
     })
 
     revalidatePath("/")
+    revalidatePath(`/projects/${project.slug}`)
     return NextResponse.json({ project }, { status: 201 })
   } catch (err) {
     return NextResponse.json(
@@ -73,4 +80,3 @@ export async function PUT(req: NextRequest) {
     )
   }
 }
-

@@ -17,6 +17,8 @@ interface ContactEmailProps {
   email: string
   subject: string
   message: string
+  brandName?: string
+  siteUrl?: string
 }
 
 export default function ContactEmail({
@@ -24,21 +26,21 @@ export default function ContactEmail({
   email,
   subject,
   message,
+  brandName = "M Yuda Hasibuan",
+  siteUrl = "https://myportofoliov2.vercel.app",
 }: ContactEmailProps) {
-  const baseUrl = "https://aafrzl.my.id/"
-
   return (
     <Html>
       <Head>
         <title>{`Message from ${name}`}</title>
       </Head>
-      <Preview>Message from ${name}</Preview>
+      <Preview>{`Message from ${name}`}</Preview>
       <Body style={main}>
         <Container style={container}>
           <Section style={box}>
             <Column align="center">
-              <Link style={headingLink} href={baseUrl}>
-                Coding With Me
+              <Link style={headingLink} href={siteUrl}>
+                {brandName}
               </Link>
             </Column>
           </Section>
