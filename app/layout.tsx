@@ -12,7 +12,7 @@ function safeUrl(value: string): URL {
   try {
     return new URL(value)
   } catch {
-    return new URL("https://myportofoliov2.vercel.app")
+    return new URL("https://m-yudahasibuan.vercel.app")
   }
 }
 

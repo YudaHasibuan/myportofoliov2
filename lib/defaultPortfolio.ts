@@ -64,7 +64,7 @@ export const DEFAULT_SEO: SeoConfig = {
   titleTemplate: "M Yuda Hasibuan | %s",
   description:
     "Frontend Web Developer dengan spesialisasi React, Next.js, Three.js, dan pengembangan web interaktif.",
-  siteUrl: "https://myportofoliov2.vercel.app",
+  siteUrl: "https://m-yudahasibuan.vercel.app",
   ogImage: "/images/og-images.jpg",
   twitterHandle: "@yudahasibuan23",
   keywords: [

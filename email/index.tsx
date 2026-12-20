@@ -27,7 +27,7 @@ export default function ContactEmail({
   subject,
   message,
   brandName = "M Yuda Hasibuan",
-  siteUrl = "https://myportofoliov2.vercel.app",
+  siteUrl = "https://m-yudahasibuan.vercel.app",
 }: ContactEmailProps) {
   return (
     <Html>

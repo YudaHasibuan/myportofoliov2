@@ -5,7 +5,7 @@ export const dynamic = "force-dynamic"
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const { seo, projects } = await getPortfolioData()
-  const baseUrl = (seo.siteUrl || "https://myportofoliov2.vercel.app").replace(
+  const baseUrl = (seo.siteUrl || "https://m-yudahasibuan.vercel.app").replace(
     /\/+$/,
     ""
   )
