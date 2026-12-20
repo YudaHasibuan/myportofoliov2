@@ -151,6 +151,7 @@ export default function NavMenu({ socials, cvUrl, cvLabel }: NavMenuProps) {
               { title: "Linkedin", link: socials.linkedinUrl, duration: 1.2 },
               { title: "Instagram", link: socials.instagramUrl, duration: 1.4 },
               { title: "Tiktok", link: socials.tiktokUrl, duration: 1.6 },
+              { title: "Spotify", link: socials.spotifyUrl, duration: 1.7 },
               {
                 title: "Email",
                 link: socials.email ? `mailto:${socials.email}` : "",

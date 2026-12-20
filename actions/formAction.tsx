@@ -17,6 +17,15 @@ export const formSubmission = async (
   _prevState: ContactFormState,
   formData: FormData
 ): Promise<ContactFormState> => {
+  const honeypot = String(formData.get("website") || "").trim()
+  if (honeypot.length > 0) {
+    return {
+      status: "success",
+      feedback: "Pesan Anda berhasil terkirim. Terima kasih telah menghubungi!",
+      errors: { email: false, name: false, message: false, subject: false },
+    }
+  }
+
   const email = String(formData.get("email") || "").trim()
   const name = String(formData.get("name") || "").trim()
   const message = String(formData.get("message") || "").trim()

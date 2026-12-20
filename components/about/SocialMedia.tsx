@@ -50,7 +50,7 @@ export default function SocialMedia({ socials, widgets }: SocialMediaProps) {
       variants={AnimationSocialMedia}
       className="flex w-full flex-col justify-between gap-4 lg:flex-row"
     >
-      {widgets.showSpotify && <Spotify />}
+      {widgets.showSpotify && <Spotify spotifyUrl={socials.spotifyUrl} />}
       {widgets.showTiktok && (
         <TiktokEmbed
           tiktokUrl={socials.tiktokUrl}

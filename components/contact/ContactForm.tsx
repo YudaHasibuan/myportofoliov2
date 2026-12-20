@@ -103,6 +103,14 @@ export default function ContactForm() {
       className="mx-auto mb-12 flex w-full max-w-[90rem] flex-col gap-3 text-4xl"
     >
       <form ref={formEl} action={formAction}>
+        <input
+          type="text"
+          name="website"
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="hidden"
+        />
         <div className="group">
           <div className="relative overflow-hidden">
             <input

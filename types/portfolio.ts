@@ -41,6 +41,7 @@ export interface SocialsConfig {
   instagramUrl: string
   tiktokUrl: string
   tiktokUniqueId: string
+  spotifyUrl: string
   email: string
   discordGuildId: string
 }

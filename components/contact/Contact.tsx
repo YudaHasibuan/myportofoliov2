@@ -1,6 +1,7 @@
 import { GithubIcon, InstagramIcon, LinkedinIcon, MailIcon } from "lucide-react"
 import Link from "next/link"
 import { SocialsConfig } from "@/types/portfolio"
+import { LogoSpotify } from "../LogoIcon"
 import MagneticEffect from "../providers/MagneticEffect"
 import ContactLink from "./ContactLink"
 import ContactTitle from "./ContactTitle"
@@ -71,6 +72,15 @@ export default function Contact({ socials }: ContactProps) {
                     label="LinkedIn"
                     icon={
                       <LinkedinIcon className="text-zinc-200 dark:text-zinc-800" />
+                    }
+                  />
+                )}
+                {socials.spotifyUrl && (
+                  <ContactLink
+                    href={socials.spotifyUrl}
+                    label="Spotify"
+                    icon={
+                      <LogoSpotify className="h-6 w-6 text-zinc-200 dark:text-zinc-800" />
                     }
                   />
                 )}

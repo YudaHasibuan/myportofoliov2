@@ -8,6 +8,11 @@ export async function POST(req: NextRequest) {
       email?: string
       subject?: string
       message?: string
+      website?: string
+    }
+
+    if ((body.website || "").trim().length > 0) {
+      return NextResponse.json({ ok: true, saved: false, emailSent: false })
     }
 
     const name = (body.name || "").trim()

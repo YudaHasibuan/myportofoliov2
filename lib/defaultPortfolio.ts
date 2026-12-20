@@ -84,6 +84,8 @@ export const DEFAULT_SOCIALS: SocialsConfig = {
   instagramUrl: "https://instagram.com/yudahasibuan.23",
   tiktokUrl: "https://www.tiktok.com/@code_byte_.code",
   tiktokUniqueId: "code_byte_.code",
+  spotifyUrl:
+    "https://open.spotify.com/intl-id/artist/49mnfWG5sD1xlKusbZ2fez?si=O0sC0NdNQTqHS1iouU5PTA",
   email: "muhammad.210170104@mhs.unimal.ac.id",
   discordGuildId: "1172202073216000011",
 }
