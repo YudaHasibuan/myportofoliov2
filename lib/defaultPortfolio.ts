@@ -26,9 +26,9 @@ export const DEFAULT_PROFILE: ProfileConfig = {
 export const DEFAULT_ABOUT: AboutConfig = {
   title: "About me",
   paragraphs: [
-    "Hi everyone!👋🏼",
-    "Saya M Yuda, saat ini tinggal di Lhoksumawe, Indonesia. Saya memiliki lebih dari 3 tahun pengalaman sebagai Frontend Developer yang serba bisa, mahir dalam membuat, mengembangkan, dan mengelola situs web yang kompleks, dengan spesialisasi dalam React.js dan Next",
-    "Sebagai pengembang otodidak, saya terdorong oleh hasrat untuk menciptakan situs web yang menarik dan interaktif. Saya bukan hanya seorang pengkode tetapi juga seorang pemikir kreatif, pemecah masalah, dan pembelajar seumur hidup yang selalu bersemangat untuk menjelajahi teknologi baru,saya berasal dari universitas malikussaleh dan pada saat ini saya semester 7.",
+    "Hi everyone! 👋",
+    "Saya Muhammad Yuda Hasibuan, seorang Software & Frontend Web Developer dengan pengalaman lebih dari 3 tahun merancang dan membangun aplikasi web yang cepat, interaktif, dan skalabel menggunakan React.js, Next.js, TypeScript, serta ekosistem modern seperti Three.js dan Framer Motion.",
+    "Sebagai mahasiswa Teknik Informatika di Universitas Malikussaleh dengan latar belakang otodidak yang kuat, saya juga mengembangkan solusi lintas platform mulai dari aplikasi desktop (Rust/Tauri & Java/Kotlin), integrasi AI/LLM dan Machine Learning, hingga eksplorasi keamanan siber — selalu berfokus pada arsitektur yang bersih, performa tinggi, dan pengalaman pengguna yang matang.",
   ],
   skillGroups: [
     {
