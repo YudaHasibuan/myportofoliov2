@@ -56,7 +56,7 @@ export const DEFAULT_ABOUT: AboutConfig = {
       items: ["Keras", "TensorFlow", "PyTorch & Scikit-learn", "Python"],
     },
   ],
-  githubUsername: "YudaHasibuan23",
+  githubUsername: "YudaHasibuan",
 }
 
 export const DEFAULT_SEO: SeoConfig = {
@@ -79,7 +79,7 @@ export const DEFAULT_SEO: SeoConfig = {
 }
 
 export const DEFAULT_SOCIALS: SocialsConfig = {
-  githubUrl: "https://github.com/YudaHasibuan23",
+  githubUrl: "https://github.com/YudaHasibuan",
   linkedinUrl: "https://www.linkedin.com/in/yuda-hasibuan23/",
   instagramUrl: "https://instagram.com/yudahasibuan.23",
   tiktokUrl: "https://www.tiktok.com/@code_byte_.code",
