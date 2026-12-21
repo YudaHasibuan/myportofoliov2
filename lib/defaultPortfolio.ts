@@ -33,27 +33,47 @@ export const DEFAULT_ABOUT: AboutConfig = {
   skillGroups: [
     {
       id: "web-dev-tools",
-      title: "Web Devlop Tools",
+      title: "Web Development Tools",
       items: [
-        "GROQ",
-        "React Js, Vue Js, Three Js, Next js, Nuxt Js, Astro Js, Laravel",
-        "Tailwind CSS, SASS.",
+        "Next.js, React.js, TypeScript, Vue.js, Nuxt.js, Astro",
+        "Three.js, Express.js, Laravel, PHP, Flask & REST API",
+        "Tailwind CSS, SASS, Supabase, PostgreSQL & MySQL",
+      ],
+    },
+    {
+      id: "desktop-systems",
+      title: "Desktop & Systems Engineering",
+      items: [
+        "Rust, Tauri 2, WebView2, SQLite & MCP Integration",
+        "Java 25, Kotlin, Swing & FlatLaf, Apache Maven",
+        "Chrome, Edge & Firefox Browser Extensions",
       ],
     },
     {
       id: "design-ui-tools",
       title: "Design & UI Tools",
-      items: ["Canva", "Framer Motion", "Figma"],
+      items: [
+        "Figma, Canva & UI Prototyping",
+        "Framer Motion, Spline 3D & Interactive Motion UI",
+      ],
     },
     {
       id: "cyber-security",
       title: "Cyber Security",
-      items: [],
+      items: [
+        "Penetration Testing, Web Scanning & Network Security",
+        "Linux / Bash Shell, Python Automation & Digital Forensics",
+        "Privacy Hardening, AES-256-GCM Encryption & Proxy Routing",
+      ],
     },
     {
       id: "machine-learning",
-      title: "Machine Learning",
-      items: ["Keras", "TensorFlow", "PyTorch & Scikit-learn", "Python"],
+      title: "AI & Machine Learning",
+      items: [
+        "Python, TensorFlow, Keras, PyTorch, Scikit-learn & Pandas",
+        "Groq API (Llama 3.3), OpenAI & Multi-Agent AI Orchestration",
+        "Computer Vision (CNN/VGG-16/YOLO), Data Mining & NLP",
+      ],
     },
   ],
   githubUsername: "YudaHasibuan",
